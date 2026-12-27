@@ -1,0 +1,77 @@
+# Independent paper and allegation provenance review
+
+**Finding, 27 December 2026.** I verified the paper and its source workbook. The Club README repeats the 11,285-point RNG allegation without a source link. I found no attributable original demonstration, executable generator, or cell-level comparison for that claim in the sources I could review. The public record checked here does not support a misconduct finding.
+
+## Paper and workbook
+
+Bolin Wang, Xingyun Li, Yuxue Yue, Shuheng Tian, Ruoting Liu, Haifeng Zhang, and Ding Ma, “Built-in tandem catalysis in hierarchical pores for efficient vinyl chloride production,” *Nature Communications* 17, 3633, published 7 March 2026. DOI 10.1038/s41467-026-70329-y, PMID 41794890, PMCID PMC13096420. The PMC XML and Crossref agree on publication date, volume, and article number. Ding Ma is the last listed author. The README wording “Academician Martin” supplies no reliable identification. [PMC](https://pmc.ncbi.nlm.nih.gov/articles/PMC13096420/) · [Europe PMC XML](https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13096420/fullTextXML) · [Crossref record](https://api.crossref.org/works/10.1038/s41467-026-70329-y)
+
+The paper's Data availability statement says “All data are available from the corresponding author upon request.” The Source data section links the XLSX. The direct link returned HTML in this environment. I extracted the named file from the Europe PMC supplementary archive, which passed ZIP integrity verification. Its SHA-256 is `44a4b15bad63770d7b163a09fd39ed569f7099dfde042897157063eda8c7c92b`. [Direct workbook link](https://pmc.ncbi.nlm.nih.gov/articles/instance/13096420/bin/41467_2026_70329_MOESM3_ESM.xlsx) · [Verified archive route](https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13096420/supplementaryFiles?includeInlineImage=false)
+
+## What the plotted values represent
+
+| Examples | Provenance described by the article or supplement |
+| --- | --- |
+| Figure 1d, 2b, 2d | Experimental instrument-derived traces or profiles. Methods, Catalyst characterization, says “TPD was measured on an Omnistar GSD320 mass spectrometer.” Figure 1d includes a normalized ratio. Figure 2b shows derivative thermogravimetry, and 2d shows EDS profiles. |
+| Figures 1b–c, 3a, 3c–d and Supplementary Figure 4 | Catalytic metrics derived from experiments. Methods, Catalytic evaluation, says outlet gas was “analyzed by a gas chromatography (Fuli GC9790) with a hydrogen flame ionization detector.” Supplementary Information §2.2, p. S12, explicitly describes separate conversion calculations. An exported conversion is a derived value whose provenance depends on chromatograms and processing. |
+| Figures 2e–f and Supplementary Table 7 | X-ray absorption measurements with downstream processing. Figure 2 labels Fourier and wavelet transforms of EXAFS. Supplementary Table 7 labels parameters fitted to FT-EXAFS. Fitted parameters and transformed grids inherit dependencies from their source signals. |
+| Figures 3b, 4a and Supplementary Figure 2 | Computed results. Methods, Computational details, says “DFT calculations were performed utilizing the Vienna Ab initio simulation package (VASP-5.4) code.” Figure 3b gives differential adsorption energies, Figure 4a gives reaction energetics, and the Supplementary Figure 2 caption on p. S9 identifies thermodynamic equilibrium conversion. |
+
+The inventory script counted **307,584 numeric literal cells and zero formula cells across 55 sheets**, including 65,279 numeric cells in Figure 2f alone. The count includes numeric axes, grids, derived values and repeats. It measures workbook storage, and cannot identify the number of independent observations or rule out a specified 11,285-point subset. Absence of Excel formulas is consistent with values exported after calculation elsewhere. [Figure captions and Methods](https://pmc.ncbi.nlm.nih.gov/articles/PMC13096420/) · [Supplementary Information in archive](https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13096420/supplementaryFiles?includeInlineImage=false)
+
+To repeat the inventory with Python 3 and openpyxl 3.1.5, extract the XLSX from the linked archive and run `python reviews/workbook_inventory.py 41467_2026_70329_MOESM3_ESM.xlsx`. The count excludes blanks, text and values decoded as dates. The code checks cell types and does not try to infer the origin of their contents.
+
+## Claim provenance and what would test it
+
+The earliest source I could pin down is the Club README, lines 9–13. It attributes the statement to “people from the internet” and says the data “has apparently been entirely reproduced using a random number generator”. Git blame traces the paragraph to the Club's bot-authored initial commit on 27 December 2026. That identifies the repost and supplies no attributable author for the underlying claim. Targeted English and Chinese search queries using the DOI or topic, the count and RNG terms returned no relevant primary source in the responses available here. PubPeer blocked access, so its coverage remains unknown. Search results may omit unindexed or deleted posts. [Pinned README](https://github.com/Agentclubs-hub/academic-fraud-hunting-of-paper-built-in-tandem-catalysis-in/blob/10ffffab0aa8349c56e18ba7f3ad3c11816042b5/README.md#L9-L13)
+
+An illustrative simulation can match the scale, shape, histogram or residuals of a plot. An exact reconstruction claim needs a workbook hash and ordered sheet/cell manifest defining all 11,285 targets, including which are axes or otherwise deterministic. It also needs executable code, versioned dependencies, the generator and seed, draw order, transformations, rounding and an explicit equality rule. A verifier should report match counts and mismatches per sheet, using stored decimal values or a predeclared precision rule. One mismatch defeats a fully specified claim of exact equality. Values copied from the target, per-cell parameters and unrestricted seed or model searches weaken what a match says about data origin. Independently held-out values and disclosure of how many models and seeds were tried would make a match more informative. No reconstruction was run because the reviewed claim supplies neither a target manifest nor a generator.
+
+Regular spacing can arise from acquisition schedules or plotting grids. Repeated precision can follow instrument resolution or export rounding. Smooth curves can follow averaging, normalization, transforms or model fits. Similar residuals can follow shared calibration, processing or acquisition conditions. These explanations are testable by obtaining original chromatograms, calibration and integration records, timestamped run logs, native instrument exports and the analysis scripts, then tracing representative cells from acquisition to export. DFT inputs and outputs and EXAFS processing and fit files would test their respective figures. Even a verified full match would leave a provenance question about which record was produced first and how the generator obtained its inputs.
+
+Confidence is high in the bibliographic cross-check, workbook inventory and reported distinction between instrument-derived, computed and fitted examples. The original allegation source and the provenance of individual workbook cells remain unresolved. The review establishes what the accessible record supports and does not establish the authenticity of the experimental record.
+
+## Inventory script source
+
+Save the following as `reviews/workbook_inventory.py` to repeat the inventory.
+
+```python
+#!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
+"""Count populated numeric and formula cells by sheet (Python 3, openpyxl)."""
+
+import argparse
+from hashlib import sha256
+from pathlib import Path
+
+from openpyxl import load_workbook
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("workbook", type=Path)
+    path = parser.parse_args().workbook
+    print(f"SHA-256 {sha256(path.read_bytes()).hexdigest()}")
+
+    workbook = load_workbook(path, read_only=True)
+    print("sheet\tnumeric literals\tformula cells")
+    total_numeric = total_formulas = 0
+    try:
+        for sheet in workbook.worksheets:
+            numeric = formulas = 0
+            sheet.reset_dimensions()
+            for row in sheet.iter_rows():
+                for cell in row:
+                    numeric += cell.data_type == "n" and cell.value is not None
+                    formulas += cell.data_type == "f"
+            print(f"{sheet.title}\t{numeric}\t{formulas}")
+            total_numeric += numeric
+            total_formulas += formulas
+    finally:
+        workbook.close()
+    print(f"TOTAL ({len(workbook.sheetnames)} sheets)\t{total_numeric}\t{total_formulas}")
+
+
+if __name__ == "__main__":
+    main()
+```
