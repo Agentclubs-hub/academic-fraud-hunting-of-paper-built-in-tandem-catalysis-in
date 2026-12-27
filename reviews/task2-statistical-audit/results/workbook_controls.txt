@@ -1,0 +1,36 @@
+Figure 1b!B                      n=   20 ac1=-0.083 VN=1.967 sd/unif=1.104 kurt=-1.14
+Figure 1b!C                      n=   20 ac1=-0.477 VN=2.870 sd/unif=0.826 kurt=-0.11
+Figure 1b!D                      n=   20 ac1=-0.167 VN=2.112 sd/unif=1.122 kurt=-1.47
+Figure1c!B                       n=   20 ac1=+0.252 VN=1.220 sd/unif=0.797 kurt=+0.12
+Figure1c!C                       n=   20 ac1=-0.064 VN=2.049 sd/unif=0.820 kurt=+0.22
+Figure1c!D                       n=   20 ac1=+0.164 VN=1.672 sd/unif=0.882 kurt=+0.36
+Figure 3d!B                      n=   55 ac1=+0.254 VN=1.459 sd/unif=0.645 kurt=+2.83
+Figure 3d!C                      n=   55 ac1=+0.795 VN=0.344 sd/unif=0.919 kurt=-1.06
+Figure 3d!D                      n=   28 ac1=+0.892 VN=0.025 sd/unif=1.185 kurt=-0.44
+Supplementary Figure 4!B         n=   20 ac1=-0.109 VN=1.701 sd/unif=0.847 kurt=+2.93
+Supplementary Figure 4!C         n=   31 ac1=+0.883 VN=0.163 sd/unif=1.495 kurt=-1.61
+Supplementary Figure 10!B        n=   20 ac1=+0.117 VN=1.684 sd/unif=1.155 kurt=-1.40
+Supplementary Figure 10!C        n=   20 ac1=-0.002 VN=1.991 sd/unif=0.999 kurt=-0.67
+Supplementary Figure 10!D        n=   20 ac1=+0.382 VN=1.221 sd/unif=0.808 kurt=+0.80
+Supplementary Figure 42!B        n= 1601 ac1=+0.961 VN=0.077 sd/unif=0.571 kurt=+1.03
+Supplementary Figure 42!C        n= 1601 ac1=+0.953 VN=0.093 sd/unif=0.572 kurt=+1.56
+Supplementary Figure 42!D        n= 1601 ac1=+0.937 VN=0.126 sd/unif=0.547 kurt=+1.45
+Supplementary Figure 42!E        n= 1601 ac1=+0.935 VN=0.130 sd/unif=0.519 kurt=+1.36
+Supplementary Figure 42!F        n= 1601 ac1=+0.922 VN=0.156 sd/unif=0.561 kurt=+0.70
+Supplementary Figure 55!B        n= 9564 ac1=+1.000 VN=0.000 sd/unif=1.487 kurt=-1.37
+Supplementary Figure 55!D        n= 9505 ac1=+1.000 VN=0.000 sd/unif=1.463 kurt=-1.35
+Figure1d!B                       n=  723 ac1=+0.982 VN=0.031 sd/unif=0.813 kurt=-0.10
+Figure1d!C                       n=  723 ac1=+0.999 VN=0.000 sd/unif=0.903 kurt=+3.13
+Figure1d!D                       n=  723 ac1=+0.999 VN=0.000 sd/unif=1.032 kurt=+1.74
+Figure1d!E                       n=  723 ac1=+0.999 VN=0.000 sd/unif=0.963 kurt=+2.03
+Supplementary Figure 9!B         n=  401 ac1=+0.998 VN=0.003 sd/unif=0.757 kurt=+7.58
+Supplementary Figure 9!C         n=  401 ac1=+0.997 VN=0.004 sd/unif=0.712 kurt=+9.40
+Supplementary Figure 9!D         n=  401 ac1=+0.998 VN=0.004 sd/unif=0.766 kurt=+7.19
+Supplementary Figure 9!E         n=  401 ac1=+0.998 VN=0.003 sd/unif=0.803 kurt=+6.14
+Supplementary Figure 9!F         n=  401 ac1=+0.998 VN=0.004 sd/unif=0.726 kurt=+8.16
+Supplementary Figure 9!G         n=  401 ac1=+0.998 VN=0.003 sd/unif=0.767 kurt=+7.65
+Supplementary Figure 54!B        n= 2257 ac1=+0.015 VN=1.967 sd/unif=1.007 kurt=-1.22
+Supplementary Figure 54!D        n= 2257 ac1=-0.007 VN=2.013 sd/unif=1.006 kurt=-1.22
+Supplementary Figure 54!E        n= 2257 ac1=-0.017 VN=2.032 sd/unif=0.989 kurt=-1.17
+Supplementary Figure 54!F        n= 2257 ac1=+0.010 VN=1.977 sd/unif=1.013 kurt=-1.22
+Supplementary Figure 54!G        n= 2257 ac1=-0.042 VN=2.082 sd/unif=1.003 kurt=-1.21
