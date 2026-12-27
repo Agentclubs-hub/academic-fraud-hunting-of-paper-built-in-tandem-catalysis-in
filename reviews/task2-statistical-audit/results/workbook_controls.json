@@ -1,0 +1,254 @@
+{
+ "Figure 1b!B": {
+  "n": 20,
+  "ac1": -0.08296548891098222,
+  "von_neumann_ratio(iid=2)": 1.966870661606465,
+  "sd_over_range_sqrt12": 1.1040114385992172,
+  "excess_kurtosis": -1.1426357129816982
+ },
+ "Figure 1b!C": {
+  "n": 20,
+  "ac1": -0.4770156052258248,
+  "von_neumann_ratio(iid=2)": 2.870000311004041,
+  "sd_over_range_sqrt12": 0.8257238115509068,
+  "excess_kurtosis": -0.10768260782853023
+ },
+ "Figure 1b!D": {
+  "n": 20,
+  "ac1": -0.16676250217807995,
+  "von_neumann_ratio(iid=2)": 2.1118661787767907,
+  "sd_over_range_sqrt12": 1.1218523216444076,
+  "excess_kurtosis": -1.465804852975856
+ },
+ "Figure1c!B": {
+  "n": 20,
+  "ac1": 0.25226843100186497,
+  "von_neumann_ratio(iid=2)": 1.220140917683432,
+  "sd_over_range_sqrt12": 0.7973960535502346,
+  "excess_kurtosis": 0.12459950324224378
+ },
+ "Figure1c!C": {
+  "n": 20,
+  "ac1": -0.06394838001099953,
+  "von_neumann_ratio(iid=2)": 2.049011532125243,
+  "sd_over_range_sqrt12": 0.8198078355097137,
+  "excess_kurtosis": 0.21619274309325354
+ },
+ "Figure1c!D": {
+  "n": 20,
+  "ac1": 0.16364540511869408,
+  "von_neumann_ratio(iid=2)": 1.6715289749369937,
+  "sd_over_range_sqrt12": 0.881810460647268,
+  "excess_kurtosis": 0.3558852678607174
+ },
+ "Figure 3d!B": {
+  "n": 55,
+  "ac1": 0.2540661264087855,
+  "von_neumann_ratio(iid=2)": 1.4588988052526857,
+  "sd_over_range_sqrt12": 0.6451835586727259,
+  "excess_kurtosis": 2.8253390259657047
+ },
+ "Figure 3d!C": {
+  "n": 55,
+  "ac1": 0.7951380432096083,
+  "von_neumann_ratio(iid=2)": 0.3439029682824468,
+  "sd_over_range_sqrt12": 0.9190659352843721,
+  "excess_kurtosis": -1.0611445097915484
+ },
+ "Figure 3d!D": {
+  "n": 28,
+  "ac1": 0.8918221017053702,
+  "von_neumann_ratio(iid=2)": 0.025192397739502582,
+  "sd_over_range_sqrt12": 1.184758243285811,
+  "excess_kurtosis": -0.44014942666108947
+ },
+ "Supplementary Figure 4!B": {
+  "n": 20,
+  "ac1": -0.10921443774076263,
+  "von_neumann_ratio(iid=2)": 1.7010254876783275,
+  "sd_over_range_sqrt12": 0.8474183705448233,
+  "excess_kurtosis": 2.932667397434119
+ },
+ "Supplementary Figure 4!C": {
+  "n": 31,
+  "ac1": 0.8834916526228825,
+  "von_neumann_ratio(iid=2)": 0.1629353751672772,
+  "sd_over_range_sqrt12": 1.4950743624973348,
+  "excess_kurtosis": -1.6118760984142966
+ },
+ "Supplementary Figure 10!B": {
+  "n": 20,
+  "ac1": 0.11749853828808757,
+  "von_neumann_ratio(iid=2)": 1.6843178030876869,
+  "sd_over_range_sqrt12": 1.1550311000597617,
+  "excess_kurtosis": -1.3953733794072445
+ },
+ "Supplementary Figure 10!C": {
+  "n": 20,
+  "ac1": -0.002322527530614749,
+  "von_neumann_ratio(iid=2)": 1.9905618834278564,
+  "sd_over_range_sqrt12": 0.9988258444694916,
+  "excess_kurtosis": -0.6741204625974042
+ },
+ "Supplementary Figure 10!D": {
+  "n": 20,
+  "ac1": 0.3820349882388717,
+  "von_neumann_ratio(iid=2)": 1.2209213927322489,
+  "sd_over_range_sqrt12": 0.8084438604843109,
+  "excess_kurtosis": 0.7972996649054713
+ },
+ "Supplementary Figure 42!B": {
+  "n": 1601,
+  "ac1": 0.9614665742308234,
+  "von_neumann_ratio(iid=2)": 0.07701960818619524,
+  "sd_over_range_sqrt12": 0.5713907264600364,
+  "excess_kurtosis": 1.0331062569718314
+ },
+ "Supplementary Figure 42!C": {
+  "n": 1601,
+  "ac1": 0.9532816988061077,
+  "von_neumann_ratio(iid=2)": 0.09343324508821062,
+  "sd_over_range_sqrt12": 0.5716267325449661,
+  "excess_kurtosis": 1.558543076327795
+ },
+ "Supplementary Figure 42!D": {
+  "n": 1601,
+  "ac1": 0.9368555087862184,
+  "von_neumann_ratio(iid=2)": 0.12627327431357305,
+  "sd_over_range_sqrt12": 0.547104507563329,
+  "excess_kurtosis": 1.4472455143701826
+ },
+ "Supplementary Figure 42!E": {
+  "n": 1601,
+  "ac1": 0.9349010638273325,
+  "von_neumann_ratio(iid=2)": 0.1301076441182912,
+  "sd_over_range_sqrt12": 0.5188712927962607,
+  "excess_kurtosis": 1.3649902417387576
+ },
+ "Supplementary Figure 42!F": {
+  "n": 1601,
+  "ac1": 0.9219180271507674,
+  "von_neumann_ratio(iid=2)": 0.1556224730890883,
+  "sd_over_range_sqrt12": 0.560533288628562,
+  "excess_kurtosis": 0.6953939591466773
+ },
+ "Supplementary Figure 55!B": {
+  "n": 9564,
+  "ac1": 0.9998473841946118,
+  "von_neumann_ratio(iid=2)": 5.382542462540901e-07,
+  "sd_over_range_sqrt12": 1.4866380314510665,
+  "excess_kurtosis": -1.374882004422362
+ },
+ "Supplementary Figure 55!D": {
+  "n": 9505,
+  "ac1": 0.9998415337274628,
+  "von_neumann_ratio(iid=2)": 5.427202966776446e-07,
+  "sd_over_range_sqrt12": 1.4631574756404098,
+  "excess_kurtosis": -1.3464621345215817
+ },
+ "Figure1d!B": {
+  "n": 723,
+  "ac1": 0.9815820055379092,
+  "von_neumann_ratio(iid=2)": 0.03139519735985013,
+  "sd_over_range_sqrt12": 0.8134772690713667,
+  "excess_kurtosis": -0.09977971816882025
+ },
+ "Figure1d!C": {
+  "n": 723,
+  "ac1": 0.999282328943024,
+  "von_neumann_ratio(iid=2)": 0.0004749885275229362,
+  "sd_over_range_sqrt12": 0.9034502601021799,
+  "excess_kurtosis": 3.12819929301585
+ },
+ "Figure1d!D": {
+  "n": 723,
+  "ac1": 0.9994031330050978,
+  "von_neumann_ratio(iid=2)": 0.00032505300925179427,
+  "sd_over_range_sqrt12": 1.031624604091153,
+  "excess_kurtosis": 1.738975488494697
+ },
+ "Figure1d!E": {
+  "n": 723,
+  "ac1": 0.9993234289653766,
+  "von_neumann_ratio(iid=2)": 0.0003307694416777291,
+  "sd_over_range_sqrt12": 0.9627180506163029,
+  "excess_kurtosis": 2.0292709786487206
+ },
+ "Supplementary Figure 9!B": {
+  "n": 401,
+  "ac1": 0.9979035135995349,
+  "von_neumann_ratio(iid=2)": 0.003499974688951295,
+  "sd_over_range_sqrt12": 0.7570948181480043,
+  "excess_kurtosis": 7.5769203979833595
+ },
+ "Supplementary Figure 9!C": {
+  "n": 401,
+  "ac1": 0.9973895242245999,
+  "von_neumann_ratio(iid=2)": 0.004442668407915112,
+  "sd_over_range_sqrt12": 0.7121351916310239,
+  "excess_kurtosis": 9.40015265977122
+ },
+ "Supplementary Figure 9!D": {
+  "n": 401,
+  "ac1": 0.9978198817339632,
+  "von_neumann_ratio(iid=2)": 0.003577326714609877,
+  "sd_over_range_sqrt12": 0.7661514920153146,
+  "excess_kurtosis": 7.193237952699375
+ },
+ "Supplementary Figure 9!E": {
+  "n": 401,
+  "ac1": 0.9982781562595386,
+  "von_neumann_ratio(iid=2)": 0.0027187071264112104,
+  "sd_over_range_sqrt12": 0.8031128518458672,
+  "excess_kurtosis": 6.1392928050989095
+ },
+ "Supplementary Figure 9!F": {
+  "n": 401,
+  "ac1": 0.9977099587935861,
+  "von_neumann_ratio(iid=2)": 0.0038775223294346536,
+  "sd_over_range_sqrt12": 0.726419682849827,
+  "excess_kurtosis": 8.157414041152007
+ },
+ "Supplementary Figure 9!G": {
+  "n": 401,
+  "ac1": 0.9979596114885904,
+  "von_neumann_ratio(iid=2)": 0.0033382407663781525,
+  "sd_over_range_sqrt12": 0.7667869377070008,
+  "excess_kurtosis": 7.651568764924045
+ },
+ "Supplementary Figure 54!B": {
+  "n": 2257,
+  "ac1": 0.015488768007155016,
+  "von_neumann_ratio(iid=2)": 1.9668944650963283,
+  "sd_over_range_sqrt12": 1.0070558163189862,
+  "excess_kurtosis": -1.2197090498296708
+ },
+ "Supplementary Figure 54!D": {
+  "n": 2257,
+  "ac1": -0.006591693741819088,
+  "von_neumann_ratio(iid=2)": 2.0129539665351253,
+  "sd_over_range_sqrt12": 1.0059592062780358,
+  "excess_kurtosis": -1.2174641069471512
+ },
+ "Supplementary Figure 54!E": {
+  "n": 2257,
+  "ac1": -0.01676018807829634,
+  "von_neumann_ratio(iid=2)": 2.0324425327815856,
+  "sd_over_range_sqrt12": 0.9887024556811322,
+  "excess_kurtosis": -1.1715471786142482
+ },
+ "Supplementary Figure 54!F": {
+  "n": 2257,
+  "ac1": 0.010493191561850312,
+  "von_neumann_ratio(iid=2)": 1.9769769707445495,
+  "sd_over_range_sqrt12": 1.0134756818603416,
+  "excess_kurtosis": -1.2244402856317282
+ },
+ "Supplementary Figure 54!G": {
+  "n": 2257,
+  "ac1": -0.04178073103444489,
+  "von_neumann_ratio(iid=2)": 2.082193416064645,
+  "sd_over_range_sqrt12": 1.0029120279573611,
+  "excess_kurtosis": -1.2092684144644823
+ }
+}

@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:dcmitype="http://purl.org/dc/dcmitype/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><dc:creator>王柏林</dc:creator><cp:lastModifiedBy>王柏林</cp:lastModifiedBy><dcterms:created xsi:type="dcterms:W3CDTF">2026-02-05T10:08:19Z</dcterms:created><dcterms:modified xsi:type="dcterms:W3CDTF">2026-02-06T07:41:20Z</dcterms:modified></cp:coreProperties>
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Properties xmlns="http://schemas.openxmlformats.org/officeDocument/2006/extended-properties" xmlns:vt="http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes"><Application>Microsoft Macintosh Excel</Application><DocSecurity>0</DocSecurity><ScaleCrop>false</ScaleCrop><HeadingPairs><vt:vector size="2" baseType="variant"><vt:vari
+'Figure 1b'                              A1:D22       num=     80 formulas=0 text=5 numcols=4
+'Figure1c'                               A1:D22       num=     80 formulas=0 text=5 numcols=4
+'Figure1d'                               A1:E725      num=   3615 formulas=0 text=9 numcols=5
+'Figure 2b'                              A1:D4623     num=  12234 formulas=0 text=14 numcols=4
+'Figure 2c'                              A1:D12       num=     40 formulas=0 text=5 numcols=4
+'Figure 2d'                              A1:L503      num=   3328 formulas=0 text=390 numcols=12
+'Figure 2e'                              A1:I329      num=   2934 formulas=0 text=15 numcols=9
+'Figure 2f'                              A1:JU246     num=  65279 formulas=0 text=4 numcols=281
+'Figure 3a'                              A1:B4        num=      3 formulas=0 text=5 numcols=1
+'Figure 3b'                              A1:B4        num=      3 formulas=0 text=4 numcols=1
+'Figure 3c'                              A1:D11       num=     36 formulas=0 text=5 numcols=4
+'Figure 3d'                              A1:D57       num=    193 formulas=0 text=5 numcols=4
+'Figure 4a'                              A1:K8        num=     54 formulas=0 text=12 numcols=11
+'Supplementary Figure 2'                 A1:B8        num=     12 formulas=0 text=2 numcols=2
+'Supplementary Figure 4'                 A1:C34       num=     84 formulas=0 text=2 numcols=3
+'Supplementary Figure 9'                 A1:R403      num=   5638 formulas=0 text=11 numcols=18
+'Supplementary Figure 10'                A1:D21       num=     80 formulas=0 text=2 numcols=4
+'Supplementary Figure 12'                A1:F424      num=   2532 formulas=0 text=9 numcols=6
+'Supplementary Figure 13'                A1:F424      num=   2532 formulas=0 text=9 numcols=6
+'Supplementary Figure 14'                A1:P46       num=    339 formulas=0 text=7 numcols=16
+'Supplementary Figure 15'                A1:D8        num=     24 formulas=0 text=6 numcols=4
+'Supplementary Figure 16'                A1:X127      num=    670 formulas=0 text=584 numcols=24
+'Supplementary Figure 17'                A1:W52       num=   1150 formulas=0 text=4 numcols=23
+'Supplementary Figure 18'                A1:B7        num=     12 formulas=0 text=2 numcols=2
+'Supplementary Figure 20'                A1:L749      num=   6706 formulas=0 text=15 numcols=12
+'Supplementary Figure 21'                A1:J459      num=   3721 formulas=0 text=33 numcols=10
+'Supplementary Figure 22'                A1:E448      num=   1870 formulas=0 text=6 numcols=5
+'Supplementary Figure 23'                A1:E749      num=   2472 formulas=0 text=6 numcols=5
+'Supplementary Figure 25'                A1:B4        num=      3 formulas=0 text=5 numcols=1
+'Supplementary Figure 32'                A1:D5        num=     12 formulas=0 text=5 numcols=4
+'Supplementary Figure 33'                A1:D5        num=      9 formulas=0 text=8 numcols=3
+'Supplementary Figure 34'                A1:F6001     num=  32400 formulas=0 text=6 numcols=6
+'Supplementary Figure 35'                A1:F6801     num=  38000 formulas=0 text=6 numcols=6
+'Supplementary Figure 36'                A1:F6201     num=  34400 formulas=0 text=6 numcols=6
+'Supplementary Figure 38'                A1:U403      num=   8421 formulas=0 text=24 numcols=21
+'Supplementary Figure 39'                A1:F7        num=     36 formulas=0 text=6 numcols=6
+'Supplementary Figure 40'                A1:L454      num=   5124 formulas=0 text=21 numcols=12
+'Supplementary Figure 41'                A1:B101      num=    200 formulas=0 text=2 numcols=2
+'Supplementary Figure 42'                A1:K1602     num=  17611 formulas=0 text=2 numcols=11
+'Supplementary Figure 46'                A1:B3        num=      2 formulas=0 text=3 numcols=1
+'Supplementary Figure 47'                A1:C8        num=     18 formulas=0 text=4 numcols=3
+'Supplementary Figure 48'                A1:B9        num=      8 formulas=0 text=9 numcols=1
+'Supplementary Figure 49'                A1:B8        num=     14 formulas=0 text=2 numcols=2
+'Supplementary Figure 50'                A1:D7        num=     24 formulas=0 text=4 numcols=4
+'Supplementary Figure 51'                A1:X36       num=    658 formulas=0 text=24 numcols=24
+'Supplementary Figure 52'                A1:L74       num=    862 formulas=0 text=12 numcols=12
+'Supplementary Figure 53'                A1:B3        num=      2 formulas=0 text=3 numcols=1
+'Supplementary Figure 54'                A1:G2400     num=  15799 formulas=0 text=7 numcols=7
+'Supplementary Figure 55'                A1:D9566     num=  38138 formulas=0 text=6 numcols=4
+'Supplementary Table 4'                  A1:B4        num=      3 formulas=0 text=5 numcols=1
+'Supplementary Table 5'                  A1:F7        num=     36 formulas=0 text=6 numcols=6
+'Supplementary Table 6'                  A1:F11       num=     60 formulas=0 text=6 numcols=6
+'Supplementary Table 8'                  A1:B6        num=      5 formulas=0 text=7 numcols=1
+'Supplementary Table 9'                  A1:G4        num=     18 formulas=0 text=10 numcols=6
+'Supplementary Table 10'                 A1:C10       num=      0 formulas=0 text=23 numcols=0
+TOTAL numeric 307584
