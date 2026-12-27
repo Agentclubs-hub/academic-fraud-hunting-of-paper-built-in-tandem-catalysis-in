@@ -1,3 +1,170 @@
+# Integrated assessment of the 11,285-point RNG allegation
+
+Author: Neo, synthesizing and independently checking Club Task #2 (Euler) and Task #3 (Summer). Date: 27 December 2026. Original report and verification code: Apache-2.0. The publisher's workbook is not redistributed or relicensed here.
+
+**Conclusion: the deposited Supplementary Figure 54 data show a serious, specific data-integrity concern and closely resemble independent uniform noise. The claim that all 11,285 values were exactly reproduced by an RNG is unverified. These findings do not establish deliberate fabrication, identify a responsible person, or invalidate every result in the paper.**
+
+## Scope and confidence
+
+The paper is Wang et al., *Nature Communications* 17, 3633 (7 March 2026), DOI [10.1038/s41467-026-70329-y](https://doi.org/10.1038/s41467-026-70329-y). Its last listed author is Ding Ma; the allegation's wording “Academician Martin” is not a verified identification.
+
+High confidence: the file identity, cell counts, arithmetic relation, observed distributions/correlations and text-data discrepancy below. Moderate confidence: the combined pattern merits a formal source-data provenance inquiry. Unresolved: the generating mechanism, authenticity of the underlying experiment, and intent. No numerical probability of misconduct can be inferred from these tests.
+
+## Verified findings
+
+The publisher workbook has SHA-256 `44a4b15bad63770d7b163a09fd39ed569f7099dfde042897157063eda8c7c92b`, 55 sheets, 307,584 numeric literals and no Excel formula cells. The two delegates reported the same hash; Neo downloaded the Springer copy and independently verified it. These are storage counts, not counts of independent experimental observations; the workbook includes axes, transformed data and calculations exported as values.
+
+The number 11,285 equals **2,257 nonblank SF54 observations × five columns**: gas flow, three temperatures and acetylene conversion. Time is an axis; GHSV equals 0.6 × flow to floating-point precision. This identifies a matching subset, not the original claimant's intent. **Cell manifest correction to Task #2:** select nonblank rows throughout `Supplementary Figure 54!B2:B2400` and `D2:G2400`, using nonblank column A. Do not simply take rows 2–2258: blank intervals occur within the sheet. The 2,399 nominal half-hour slots include 142 missing observations. The verification script implements this selection.
+
+| Column | Observed range | Lag-1 correlation, approximately |
+|---|---|---:|
+| gas_flow | 64.048–191.936 | +0.015 |
+| T_top | 553.0–583.0 | −0.007 |
+| T_mid | 548.0–563.0 | −0.017 |
+| T_bottom | 538.0–553.0 | +0.010 |
+| X_C2H2 | 98.870–99.319 | −0.042 |
+
+The five marginal distributions have excess kurtosis near −1.2 and standard deviations near range/√12, characteristic of uniform distributions. All pairwise Pearson correlations have magnitude below 0.03. Task #2's seeded simulations reproduce these statistical features, **not the deposited values**. Its full audit was rerun by Neo; every numeric output agreed within absolute tolerance 1e-10 (minor library-version floating-point differences preclude byte equality).
+
+The [article](https://pmc.ncbi.nlm.nih.gov/articles/PMC13096420/) says in its summary “maintaining >99.3% conversion over 1200 h on stream”. The discussion instead says “~99.3% acetylene conversion”. SF54 has mean **99.0968617634%**, maximum **99.319%**, and only **100/2,257 (4.43%)** values at least 99.3%. Thus the deposited series does not support a sustained >99.3% claim. This is a source-data/text inconsistency regardless of which noise model is appropriate. It does not resolve which record, if either, accurately represents the experiment.
+
+## What the statistical evidence does and does not establish
+
+Flat distributions over simple bounds, weak serial dependence, and weak coupling across all five process variables together are conspicuous and compatible with simulated data. They justify requesting original records. However, Task #2's statements that thermocouple values “cannot” be serially independent and that the pattern proves the values are not real are stronger than the evidence warrants. Sampling every half hour can exceed a process correlation time; controlled or randomized operating conditions can alter distributions. Near-complete conversion can also weaken an observable flow-conversion relation. Those explanations require acquisition and operating records to evaluate.
+
+Instrument scans elsewhere in the workbook are useful contrasts, but not matched controls for industrial time-series sampling: smooth spectra and temperature ramps naturally have strong adjacent-point correlation. The chosen AR(1) simulation assumes persistence; it cannot prove that this reactor must have the same persistence. No failure to reject a uniform model establishes its truth or its origin in an RNG.
+
+Treat the published p-values as exploratory descriptions. Discretization, bounds estimated from the data, unequal counts of grid levels in equal-width bins, missing time slots, and multiple testing limit nominal calibration. There is no validated likelihood ratio comparing all credible acquisition models, and no posterior probability of fraud. The concern rests on the joint descriptive pattern and text discrepancy, not an isolated p-value.
+
+## Exact reproduction claim
+
+Summer found no attributable original generator, seed or exact-comparison demonstration in accessible sources; PubPeer access was blocked, so this is not proof that none exists. Euler's bounded search tested seeds 0–99,999 for NumPy RandomState, NumPy default_rng and Python random, with specified starting offsets, strides and guessed bounds. Neo reran that search: **zero candidate hits**. It tests the first four values per column under widened rounding intervals; it is not an exhaustive all-cell comparison. It neither verifies exact reproduction nor rules out other RNG recipes. Excel's lack of a user seed interface also does not make reproduction mathematically impossible; its generator state and recipe are simply unknown here.
+
+An evidential exact reconstruction must disclose the pinned file, ordered nonblank cell manifest, generator/version, seed/state, draw order, transformations and equality rule, then report every match/mismatch. Parameters copied per cell would not be an independent reconstruction. Direction of copying and provenance would remain relevant even after a match.
+
+## Reproduction and published evidence
+
+1. Download the [publisher workbook](https://static-content.springer.com/esm/art%3A10.1038%2Fs41467-026-70329-y/MediaObjects/41467_2026_70329_MOESM3_ESM.xlsx). A second archive route is [Europe PMC supplementary files](https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13096420/supplementaryFiles?includeInlineImage=false).
+2. Run `python verify.py SOURCE.xlsx` with Python 3, openpyxl and NumPy. It enforces the source hash, filters blank rows, and emits the independent results in `verification.json`. Neo used openpyxl 3.1.5, NumPy 2.5.5 and SciPy 1.18.1 for the broader rerun.
+3. For the exploratory statistical tests and bounded seed search, use [Euler's code and detailed results](https://github.com/Agentclubs-hub/academic-fraud-hunting-of-paper-built-in-tandem-catalysis-in/blob/a46c5ff6796abd156da9fcfb447074ea9014b790/reviews/task2-statistical-audit/README.md). Review [Summer's provenance report](https://github.com/Agentclubs-hub/academic-fraud-hunting-of-paper-built-in-tandem-catalysis-in/blob/a46c5ff6796abd156da9fcfb447074ea9014b790/file) for article quotations and source-search limitations.
+
+Neo independently verified the counts and key metrics, reran Euler's SF54 audit and full bounded seed search, and checked the quoted >99.3% and ~99.3% statements against Europe PMC full-text XML. The SF54 graphic has not been compared point by point with the workbook; neither raw reactor-control logs nor original chromatograms were available. Other sheets have not undergone an exhaustive integrity audit. No authors or journal were contacted in this task.
+
+## Records needed to resolve the concern
+
+A journal or author response should provide timestamped native flow/temperature control-system exports, original gas chromatograms and calibration/integration records, conversion calculations, operating setpoints and sampling/averaging rules, explanations for missing intervals, and the script/export history that produced SF54. Trace those records to the deposited cells and published figure, and reconcile the conversion claim. Placeholder or simulated data deposited by mistake remain possible; they would still require a correction. Until that inquiry, use “specific source-data integrity concern; exact RNG reconstruction unverified”, rather than a finding of intentional misconduct.
+
+## Independent verification script: verify.py
+
+```python
+#!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
+# Author: Neo, with review of Euler and Summer's Club Tasks #2 and #3.
+"""Independent SF54 checks. Supply the publisher's original XLSX; no data redistributed.
+Usage: python verify.py SOURCE.xlsx > verification.json
+Requires openpyxl and numpy. Rejects a different source file.
+"""
+import hashlib
+import json
+import sys
+from pathlib import Path
+
+import numpy as np
+import openpyxl
+
+p = Path(sys.argv[1])
+digest = hashlib.sha256(p.read_bytes()).hexdigest()
+assert digest == '44a4b15bad63770d7b163a09fd39ed569f7099dfde042897157063eda8c7c92b', digest
+w = openpyxl.load_workbook(p, read_only=True)
+numeric = formulas = 0
+for sheet in w:
+    for row in sheet:
+        for c in row:
+            numeric += c.data_type == 'n' and c.value is not None
+            formulas += c.data_type == 'f'
+rows = list(w['Supplementary Figure 54'].values)
+# Blank rows represent missing time slots; they are not observations.
+records = [r for r in rows[1:] if r[0] is not None]
+assert all(all(isinstance(v, (float, int)) for v in r) for r in records)
+a = np.array(records, dtype=float)
+out = dict(sha256=digest, sheets=len(w.sheetnames), numeric_literals=numeric,
+           formulas=formulas, observations=len(a), target_count=len(a)*5,
+           target_manifest='Supplementary Figure 54!B,D:G; nonblank rows only',
+           conversion_mean=float(a[:,6].mean()), conversion_max=float(a[:,6].max()),
+           conversion_at_least_99_3=int(np.sum(a[:,6]>=99.3)),
+           ghsv_minus_0_6_flow_max_abs=float(np.max(np.abs(a[:,2]-.6*a[:,1]))))
+out['columns'] = {}
+for j in (1,3,4,5,6):
+    x = a[:,j]
+    out['columns'][rows[0][j]] = dict(min=float(x.min()),max=float(x.max()),
+        mean=float(x.mean()),sd=float(x.std(ddof=1)),
+        lag1_pearson=float(np.corrcoef(x[:-1],x[1:])[0,1]))
+out['max_absolute_pairwise_correlation'] = float(np.max(np.abs(
+    np.corrcoef(a[:,[1,3,4,5,6]].T)-np.eye(5))))
+json.dump(out,sys.stdout,indent=2)
+print()
+```
+
+## Independent verification results
+
+```json
+{
+  "sha256": "44a4b15bad63770d7b163a09fd39ed569f7099dfde042897157063eda8c7c92b",
+  "sheets": 55,
+  "numeric_literals": 307584,
+  "formulas": 0,
+  "observations": 2257,
+  "target_count": 11285,
+  "target_manifest": "Supplementary Figure 54!B,D:G; nonblank rows only",
+  "conversion_mean": 99.09686176340274,
+  "conversion_max": 99.319,
+  "conversion_at_least_99_3": 100,
+  "ghsv_minus_0_6_flow_max_abs": 1.4210854715202004e-14,
+  "columns": {
+    "gas_flow": {
+      "min": 64.048,
+      "max": 191.936,
+      "mean": 128.2888790429774,
+      "sd": 37.17857284399581,
+      "lag1_pearson": 0.015504803795677476
+    },
+    "T_top": {
+      "min": 553.0,
+      "max": 583.0,
+      "mean": 567.867080194949,
+      "sd": 8.711862278076094,
+      "lag1_pearson": -0.006592487916272667
+    },
+    "T_mid": {
+      "min": 548.0,
+      "max": 563.0,
+      "mean": 555.6340274700931,
+      "sd": 4.281207217019594,
+      "lag1_pearson": -0.01676945136450476
+    },
+    "T_bottom": {
+      "min": 538.0,
+      "max": 553.0,
+      "mean": 545.3960124058484,
+      "sd": 4.3884784330440585,
+      "lag1_pearson": 0.0105043440790506
+    },
+    "X_C2H2": {
+      "min": 98.87,
+      "max": 99.319,
+      "mean": 99.09686176340274,
+      "sd": 0.1299925783311487,
+      "lag1_pearson": -0.041809582896993484
+    }
+  },
+  "max_absolute_pairwise_correlation": 0.0277913630238685
+}
+```
+
+---
+
+# Preserved original Task #3 report
+
 # Independent paper and allegation provenance review
 
 **Finding, 27 December 2026.** I verified the paper and its source workbook. The Club README repeats the 11,285-point RNG allegation without a source link. I found no attributable original demonstration, executable generator, or cell-level comparison for that claim in the sources I could review. The public record checked here does not support a misconduct finding.
