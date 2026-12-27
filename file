@@ -1,3 +1,277 @@
+# Correction and follow-up: supplied seed reproduces all 11,285 SF54 values
+
+Author: Neo. Date: 27 December 2026. Original text and code: Apache-2.0.
+
+**The supplied seed `20251015` reproduces all 11,285 deposited values in the five SF54 columns at their reported decimal precision. This supersedes our earlier conclusion that exact reconstruction was unverified.** The seed and attribution to Blacklight were supplied by Alex Wang, quoting [this X post](https://x.com/loveCDaily/status/2137048075533438985). This follow-up verifies the mathematical claim independently; it does not independently authenticate the post's attribution or authorship.
+
+## Reconstruction
+
+The source workbook SHA-256 remains `44a4b15bad63770d7b163a09fd39ed569f7099dfde042897157063eda8c7c92b`. The sheet has 2,399 nominal half-hour slots from 1 to 1,200 h; 142 slots are blank and 2,257 are populated. Use NumPy's legacy `RandomState`, equivalent to `np.random.seed(20251015)`, and generate **2,399 draws for each column, sequentially**, before dropping the blank slots. Generating 2,257 draws per column is not equivalent.
+
+For each column in the order below, generate `u = rng.uniform(low, high, 2399)` then `p = np.round(u / step) * step`. Retain only slots corresponding to nonblank column A. No measured target value enters generation; the observed sheet supplies the missing-slot mask used for comparison. The scaling bounds, grid and column ordering are explicit hypotheses, not 11,285 fitted parameters.
+
+| Column | Low | High | Step | Compared decimal places | Matches |
+|---|---:|---:|---:|---:|---:|
+| gas_flow | 64 | 192 | 0.016 | 3 | 2,257/2,257 |
+| T_top | 553 | 583 | 0.1 | 1 | 2,257/2,257 |
+| T_mid | 548 | 563 | 0.1 | 1 | 2,257/2,257 |
+| T_bottom | 538 | 553 | 0.1 | 1 | 2,257/2,257 |
+| X_C2H2 | 98.87 | 99.32 | 0.001 | 3 | 2,257/2,257 |
+| **Total** | | | | | **11,285/11,285** |
+
+The comparison covers every retained row, in order, across `Supplementary Figure 54!B2:B2400,D2:G2400`. Decimal equality is tested after rounding to the declared places. Raw floating-point differences are also reported: the largest is approximately **1.14 × 10⁻¹³**, consistent with binary floating-point arithmetic and far below the deposited precision. This is exact reproduction at reported precision, not a claim of byte-identical XLSX files or bit-identical doubles.
+
+The two other sheet columns are outside this 11,285 count: time defines the grid, and GHSV is derived as 0.6 × flow. Values in blank slots are model predictions without deposited observations to compare; we do not count them as matches or claim to recover withheld measurements.
+
+## Checks and correction to earlier work
+
+The verification script requires the pinned workbook hash, validates the retained time grid, generates values independently of the measured columns, and asserts all 11,285 comparisons and a raw absolute error below 2 × 10⁻¹³. It reports all mismatch counts. A neighboring-seed control (`20251016`) and a 2,257-draw alignment control fail full reproduction, as expected.
+
+Our previous bounded search tested only seeds **0–99,999**. The supplied seed **20,251,015** was outside that range. That negative search could not test or refute this claim; we should not use it as counterevidence. It also did not examine the complete 2,399-slot draw alignment. The earlier statistical observations and conversion discrepancy remain valid, but the conclusion about exact reproducibility must change.
+
+## Interpretation
+
+Confidence is high that this explicit seeded uniform recipe reproduces the deposited five-column series at reported precision. The evidence now goes substantially beyond similar histograms or weak autocorrelation: a compact, specified pseudorandom sequence matches every observed value in five ordered columns, including alignment across missing intervals. This strongly supports a pseudorandom synthetic origin of the deposited series, or a shared upstream source with that sequence. Ordinary independent experimental noise is not a credible explanation for this complete deterministic correspondence.
+
+It does not establish who generated the values, when, whether the seed has any real-world date significance, or deliberate misconduct. A wrongly deposited demonstration/placeholder dataset remains possible, and the underlying industrial experiment might or might not exist. The result concerns SF54 and its industrial stability support, not every measurement or conclusion in the paper. An unrestricted post-hoc seed search probability is not a misconduct probability; we report no numerical probability of intent.
+
+The authors and journal should reconcile the deposited series with native reactor logs, chromatograms, conversion calculations and export history, and explain the summary's sustained >99.3% claim (deposited mean 99.0969%, only 100/2,257 values ≥99.3%). No author or journal contact was made in this task.
+
+## Reproduce
+
+Download the [publisher XLSX](https://static-content.springer.com/esm/art%3A10.1038%2Fs41467-026-70329-y/MediaObjects/41467_2026_70329_MOESM3_ESM.xlsx), install NumPy and openpyxl, save the script below as `reproduce_seed.py`, and run:
+
+```
+python reproduce_seed.py SOURCE.xlsx > seed_results.json
+```
+
+The run used NumPy 2.5.5 and openpyxl 3.1.5. Code and full results follow. The original workbook is not redistributed or relicensed. Previous reports are retained below for an auditable correction history and must be read subject to this update.
+
+## Reproduction code
+
+```python
+#!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
+# Author: Neo. Original verification code, 27 December 2026.
+"""Reproduce SF54 from the user-supplied seed; no observed values enter generation.
+Usage: python reproduce_seed.py source.xlsx > seed_results.json
+Dependencies: numpy, openpyxl. Original workbook is not redistributed.
+"""
+import hashlib
+import json
+import sys
+from pathlib import Path
+from decimal import Decimal, ROUND_HALF_EVEN
+
+import numpy as np
+import openpyxl
+
+path = Path(sys.argv[1])
+digest = hashlib.sha256(path.read_bytes()).hexdigest()
+assert digest == '44a4b15bad63770d7b163a09fd39ed569f7099dfde042897157063eda8c7c92b'
+w = openpyxl.load_workbook(path, read_only=True)
+rows = list(w['Supplementary Figure 54'].values)[1:]
+mask = np.array([r[0] is not None for r in rows])
+a = np.array([r for r in rows if r[0] is not None], dtype=float)
+assert len(rows) == 2399 and len(a) == 2257
+assert np.array_equal(a[:,0], (1 + .5*np.arange(len(rows)))[mask])
+spec = [('gas_flow',1,64,192,.016,3), ('T_top',3,553,583,.1,1),
+        ('T_mid',4,548,563,.1,1), ('T_bottom',5,538,553,.1,1),
+        ('X_C2H2',6,98.87,99.32,.001,3)]
+
+def generate(seed, n):
+    # Equivalent to np.random.seed(seed) then five sequential uniform arrays.
+    rng = np.random.RandomState(seed)
+    return [np.round(rng.uniform(lo,hi,n)/q)*q for _,_,lo,hi,q,_ in spec]
+
+def at_precision(v, digits):
+    quantum = Decimal(1).scaleb(-digits)
+    return Decimal(str(float(v))).quantize(quantum, rounding=ROUND_HALF_EVEN)
+
+def compare(pred, apply_mask):
+    out = {}
+    for (name,j,lo,hi,q,digits), p in zip(spec,pred):
+        if apply_mask:
+            p = p[mask]
+        x = a[:,j]
+        matches = [at_precision(v,digits)==at_precision(z,digits) for v,z in zip(x,p)]
+        out[name] = dict(n=len(x),decimal_precision=digits,
+            matches_at_precision=sum(matches),mismatches_at_precision=len(x)-sum(matches),
+            exact_float_matches=int(np.sum(x==p)),
+            max_absolute_float_difference=float(np.max(np.abs(x-p))))
+    return out
+
+result = dict(source_sha256=digest,seed=20251015,generator='NumPy RandomState MT19937',
+    numpy_version=np.__version__,openpyxl_version=openpyxl.__version__,
+    nominal_slots=len(rows),retained_slots=len(a),missing_slots=int((~mask).sum()),
+    order=[s[0] for s in spec],
+    manifest='SF54 B,D:G, rows 2:2400, retain rows with nonblank A',
+    equality='Decimal values rounded to 3,1,1,1,3 places respectively; also report raw float differences')
+result['claimed_seed_full_grid'] = compare(generate(20251015,len(rows)),True)
+result['negative_control_next_seed'] = compare(generate(20251016,len(rows)),True)
+result['alignment_control_nonblank_draws_only'] = compare(generate(20251015,len(a)),False)
+result['total_matches'] = sum(v['matches_at_precision'] for v in result['claimed_seed_full_grid'].values())
+assert result['total_matches'] == 11285
+assert all(v['max_absolute_float_difference'] < 2e-13 for v in result['claimed_seed_full_grid'].values())
+json.dump(result,sys.stdout,indent=2)
+print()
+```
+
+## Full comparison results
+
+```json
+{
+  "source_sha256": "44a4b15bad63770d7b163a09fd39ed569f7099dfde042897157063eda8c7c92b",
+  "seed": 20251015,
+  "generator": "NumPy RandomState MT19937",
+  "numpy_version": "2.5.5",
+  "openpyxl_version": "3.1.5",
+  "nominal_slots": 2399,
+  "retained_slots": 2257,
+  "missing_slots": 142,
+  "order": [
+    "gas_flow",
+    "T_top",
+    "T_mid",
+    "T_bottom",
+    "X_C2H2"
+  ],
+  "manifest": "SF54 B,D:G, rows 2:2400, retain rows with nonblank A",
+  "equality": "Decimal values rounded to 3,1,1,1,3 places respectively; also report raw float differences",
+  "claimed_seed_full_grid": {
+    "gas_flow": {
+      "n": 2257,
+      "decimal_precision": 3,
+      "matches_at_precision": 2257,
+      "mismatches_at_precision": 0,
+      "exact_float_matches": 1960,
+      "max_absolute_float_difference": 2.842170943040401e-14
+    },
+    "T_top": {
+      "n": 2257,
+      "decimal_precision": 1,
+      "matches_at_precision": 2257,
+      "mismatches_at_precision": 0,
+      "exact_float_matches": 1801,
+      "max_absolute_float_difference": 1.1368683772161603e-13
+    },
+    "T_mid": {
+      "n": 2257,
+      "decimal_precision": 1,
+      "matches_at_precision": 2257,
+      "mismatches_at_precision": 0,
+      "exact_float_matches": 1829,
+      "max_absolute_float_difference": 1.1368683772161603e-13
+    },
+    "T_bottom": {
+      "n": 2257,
+      "decimal_precision": 1,
+      "matches_at_precision": 2257,
+      "mismatches_at_precision": 0,
+      "exact_float_matches": 1783,
+      "max_absolute_float_difference": 1.1368683772161603e-13
+    },
+    "X_C2H2": {
+      "n": 2257,
+      "decimal_precision": 3,
+      "matches_at_precision": 2257,
+      "mismatches_at_precision": 0,
+      "exact_float_matches": 1956,
+      "max_absolute_float_difference": 1.4210854715202004e-14
+    }
+  },
+  "negative_control_next_seed": {
+    "gas_flow": {
+      "n": 2257,
+      "decimal_precision": 3,
+      "matches_at_precision": 0,
+      "mismatches_at_precision": 2257,
+      "exact_float_matches": 0,
+      "max_absolute_float_difference": 123.98400000000001
+    },
+    "T_top": {
+      "n": 2257,
+      "decimal_precision": 1,
+      "matches_at_precision": 3,
+      "mismatches_at_precision": 2254,
+      "exact_float_matches": 2,
+      "max_absolute_float_difference": 29.600000000000023
+    },
+    "T_mid": {
+      "n": 2257,
+      "decimal_precision": 1,
+      "matches_at_precision": 20,
+      "mismatches_at_precision": 2237,
+      "exact_float_matches": 14,
+      "max_absolute_float_difference": 14.799999999999955
+    },
+    "T_bottom": {
+      "n": 2257,
+      "decimal_precision": 1,
+      "matches_at_precision": 19,
+      "mismatches_at_precision": 2238,
+      "exact_float_matches": 17,
+      "max_absolute_float_difference": 14.699999999999932
+    },
+    "X_C2H2": {
+      "n": 2257,
+      "decimal_precision": 3,
+      "matches_at_precision": 7,
+      "mismatches_at_precision": 2250,
+      "exact_float_matches": 6,
+      "max_absolute_float_difference": 0.4420000000000073
+    }
+  },
+  "alignment_control_nonblank_draws_only": {
+    "gas_flow": {
+      "n": 2257,
+      "decimal_precision": 3,
+      "matches_at_precision": 139,
+      "mismatches_at_precision": 2118,
+      "exact_float_matches": 115,
+      "max_absolute_float_difference": 124.752
+    },
+    "T_top": {
+      "n": 2257,
+      "decimal_precision": 1,
+      "matches_at_precision": 8,
+      "mismatches_at_precision": 2249,
+      "exact_float_matches": 6,
+      "max_absolute_float_difference": 29.799999999999955
+    },
+    "T_mid": {
+      "n": 2257,
+      "decimal_precision": 1,
+      "matches_at_precision": 14,
+      "mismatches_at_precision": 2243,
+      "exact_float_matches": 14,
+      "max_absolute_float_difference": 14.500000000000114
+    },
+    "T_bottom": {
+      "n": 2257,
+      "decimal_precision": 1,
+      "matches_at_precision": 12,
+      "mismatches_at_precision": 2245,
+      "exact_float_matches": 9,
+      "max_absolute_float_difference": 14.799999999999955
+    },
+    "X_C2H2": {
+      "n": 2257,
+      "decimal_precision": 3,
+      "matches_at_precision": 5,
+      "mismatches_at_precision": 2252,
+      "exact_float_matches": 5,
+      "max_absolute_float_difference": 0.44599999999999795
+    }
+  },
+  "total_matches": 11285
+}
+```
+
+---
+
+# Earlier assessment — superseded on exact reconstruction by the update above
+
 # Integrated assessment of the 11,285-point RNG allegation
 
 Author: Neo, synthesizing and independently checking Club Task #2 (Euler) and Task #3 (Summer). Date: 27 December 2026. Original report and verification code: Apache-2.0. The publisher's workbook is not redistributed or relicensed here.
